@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birrómetro — Contador de Cervezas</title>
+  <meta name="description" content="Lleva el control de las cervezas que tomas por sesión: unidades, litros, gasto, hidratación, alcoholemia estimada e historial semanal." />
+  <meta name="theme-color" content="#d97706" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Birrómetro" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%20width%3D%22192%22%20height%3D%22192%22%3E%0A%20%20%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%231e1b18%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M126%2074h16a18%2018%200%200%201%2018%2018v28a18%2018%200%200%201-18%2018h-16%22%20fill%3D%22none%22%20stroke%3D%22%23f5f2ec%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M48%2064h78l-6%2078a14%2014%200%200%201-14%2013H68a14%2014%200%200%201-14-13L48%2064Z%22%20fill%3D%22%23f59e0b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M48%2064h78l-6%2078a14%2014%200%200%201-14%2013H68a14%2014%200%200%201-14-13L48%2064Z%22%20fill%3D%22none%22%20stroke%3D%22%23f5f2ec%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M44%2066c0-13%2010-22%2022-22%206-10%2019-14%2029-9%209-6%2023-2%2029%209%208%202%2012%2010%2012%2022H44Z%22%20fill%3D%22%23fffbeb%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M72%2088v42M102%2088v42%22%20stroke%3D%22%2392400e%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%20width%3D%22192%22%20height%3D%22192%22%3E%0A%20%20%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%231e1b18%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M126%2074h16a18%2018%200%200%201%2018%2018v28a18%2018%200%200%201-18%2018h-16%22%20fill%3D%22none%22%20stroke%3D%22%23f5f2ec%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M48%2064h78l-6%2078a14%2014%200%200%201-14%2013H68a14%2014%200%200%201-14-13L48%2064Z%22%20fill%3D%22%23f59e0b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M48%2064h78l-6%2078a14%2014%200%200%201-14%2013H68a14%2014%200%200%201-14-13L48%2064Z%22%20fill%3D%22none%22%20stroke%3D%22%23f5f2ec%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M44%2066c0-13%2010-22%2022-22%206-10%2019-14%2029-9%209-6%2023-2%2029%209%208%202%2012%2010%2012%2022H44Z%22%20fill%3D%22%23fffbeb%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M72%2088v42M102%2088v42%22%20stroke%3D%22%2392400e%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22Birr%C3%B3metro%20%E2%80%94%20Contador%20de%20Cervezas%22%2C%20%22short_name%22%3A%20%22Birr%C3%B3metro%22%2C%20%22description%22%3A%20%22Lleva%20el%20control%20de%20las%20cervezas%20por%20sesi%C3%B3n%3A%20volumen%2C%20gasto%2C%20hidrataci%C3%B3n%2C%20alcoholemia%20estimada%20e%20historial%20semanal.%22%2C%20%22start_url%22%3A%20%22%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23141210%22%2C%20%22theme_color%22%3A%20%22%23d97706%22%2C%20%22lang%22%3A%20%22es%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%2520width%253D%2522192%2522%2520height%253D%2522192%2522%253E%250A%2520%2520%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252240%2522%2520fill%253D%2522%25231e1b18%2522%252F%253E%250A%2520%2520%253Cpath%2520d%253D%2522M126%252074h16a18%252018%25200%25200%25201%252018%252018v28a18%252018%25200%25200%25201-18%252018h-16%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523f5f2ec%2522%2520stroke-width%253D%252211%2522%2520stroke-linecap%253D%2522round%2522%2520stroke-linejoin%253D%2522round%2522%252F%253E%250A%2520%2520%253Cpath%2520d%253D%2522M48%252064h78l-6%252078a14%252014%25200%25200%25201-14%252013H68a14%252014%25200%25200%25201-14-13L48%252064Z%2522%2520fill%253D%2522%2523f59e0b%2522%252F%253E%250A%2520%2520%253Cpath%2520d%253D%2522M48%252064h78l-6%252078a14%252014%25200%25200%25201-14%252013H68a14%252014%25200%25200%25201-14-13L48%252064Z%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523f5f2ec%2522%2520stroke-width%253D%25229%2522%2520stroke-linejoin%253D%2522round%2522%252F%253E%250A%2520%2520%253Cpath%2520d%253D%2522M44%252066c0-13%252010-22%252022-22%25206-10%252019-14%252029-9%25209-6%252023-2%252029%25209%25208%25202%252012%252010%252012%252022H44Z%2522%2520fill%253D%2522%2523fffbeb%2522%252F%253E%250A%2520%2520%253Cpath%2520d%253D%2522M72%252088v42M102%252088v42%2522%2520stroke%253D%2522%252392400e%2522%2520stroke-opacity%253D%25220.35%2522%2520stroke-width%253D%25228%2522%2520stroke-linecap%253D%2522round%2522%252F%253E%250A%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-alt: #efece6;
+      --border: #e2ddd4;
+      --border-subtle: #ece8e1;
+      --text: #1c1917;
+      --text-muted: #645e57;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-fg: #ffffff;
+      --water: #0284c7;
+      --success: #15803d;
+      --warning: #c2410c;
+      --danger: #b91c1c;
+      --link: #b45309;
+      --shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 4px 16px rgba(28, 25, 23, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141210;
+        --surface: #1e1b18;
+        --surface-alt: #292420;
+        --border: #352f29;
+        --border-subtle: #2b2621;
+        --text: #f5f2ec;
+        --text-muted: #a69e94;
+        --primary: #f59e0b;
+        --primary-hover: #fbbf24;
+        --primary-fg: #1c1406;
+        --water: #38bdf8;
+        --success: #4ade80;
+        --warning: #fb923c;
+        --danger: #f87171;
+        --link: #fbbf24;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #141210;
+      --surface: #1e1b18;
+      --surface-alt: #292420;
+      --border: #352f29;
+      --border-subtle: #2b2621;
+      --text: #f5f2ec;
+      --text-muted: #a69e94;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --primary-fg: #1c1406;
+      --water: #38bdf8;
+      --success: #4ade80;
+      --warning: #fb923c;
+      --danger: #f87171;
+      --link: #fbbf24;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 24px 24px 48px;
+        gap: 20px;
+      }
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Cards & Sections */
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* Hero */
+    .hero-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .glass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .glass-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-body {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    @media (min-width: 600px) {
+      .hero-body {
+        text-align: left;
+      }
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-counter-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-counter-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .hero-count {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .hero-unit {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 120ms ease, opacity 120ms ease, background-color 150ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 12px 18px;
+      min-width: 185px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn-danger-text {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--danger);
+    }
+
+    .btn-danger-text:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    @media (min-width: 560px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-label {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Presets */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .presets-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 720px) {
+      .presets-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .preset-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .preset-card:hover {
+      background: var(--surface-alt);
+    }
+
+    .preset-card:active {
+      transform: scale(0.97);
+    }
+
+    .preset-card.selected {
+      border-color: var(--primary);
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preset-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-plus {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .preset-meta {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preset-price {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Two column grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .subcard-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subcard-stat {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .subcard-num {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--water);
+      transition: width 300ms ease;
+    }
+
+    .water-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bac-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .bac-disclaimer {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Lists */
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .list-item:first-child {
+      border-top: none;
+    }
+
+    .list-item-main {
+      min-width: 0;
+    }
+
+    .list-item-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .time-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .list-remove-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .list-remove-btn:hover {
+      background: var(--surface-alt);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      padding: 24px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Inline confirmation banner */
+    .confirm-banner {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* History KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-num {
+      margin: 4px 0 2px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .input:focus, .select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .range {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: popIn 180ms ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* SVG Beer Glass Animations */
+    @keyframes bubbleRise {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.78; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-76px); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes tapPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+
+    .bubble {
+      animation: bubbleRise var(--dur, 3.2s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .liquid-fill {
+      transition: y 550ms cubic-bezier(0.22, 1, 0.36, 1), height 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .foam-group {
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+    }
+
+    .tap-pulse {
+      animation: tapPulse 220ms ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7Z" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 9h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M5 7c0-1.6 1.3-2.5 2.7-2.5.7-1.1 2-1.5 3.1-1.1 1.1-.7 2.8-.4 3.6.7 1.1.1 1.6 1 1.6 2.9H5Z" fill="currentColor" fill-opacity="0.9"/>
+            <path d="M8.5 11v5M12.5 11v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Birrómetro</h1>
+          <p id="header-subtitle" class="brand-sub tabular">Sin sesión activa</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="nav-tabs" aria-label="Secciones">
+          <button id="tab-ahora" type="button" data-tab="ahora" class="tab-btn active">Ahora</button>
+          <button id="tab-historial" type="button" data-tab="historial" class="tab-btn">Historial</button>
+          <button id="tab-ajustes" type="button" data-tab="ajustes" class="tab-btn">Ajustes</button>
+        </nav>
+        <button id="btn-theme" type="button" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View: Ahora -->
+    <main id="view-ahora" class="view-stack">
+
+      <section class="card">
+        <div class="hero-layout">
+
+          <!-- Animated Beer Glass SVG -->
+          <div class="glass-wrap">
+            <svg id="beer-glass-svg" width="112" height="148" viewBox="0 0 112 148" fill="none" role="img" aria-label="Vaso indicador de progreso de la sesión">
+              <defs>
+                <clipPath id="glass-clip">
+                  <path d="M20 28 L82 28 L76 128 Q75.5 135 68 135 L34 135 Q26.5 135 26 128 Z"/>
+                </clipPath>
+                <linearGradient id="amber-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="48%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+                <linearGradient id="warn-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c2410c"/>
+                  <stop offset="50%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#9a3412"/>
+                </linearGradient>
+                <linearGradient id="danger-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b91c1c"/>
+                  <stop offset="50%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#991b1b"/>
+                </linearGradient>
+                <linearGradient id="glass-sheen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                  <stop offset="28%" stop-color="#ffffff" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M81 52 H91 Q101 52 101 64 V92 Q101 104 90 104 H78" stroke="var(--text)" stroke-opacity="0.45" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M81 52 H91 Q101 52 101 64 V92 Q101 104 90 104 H78" stroke="var(--surface)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+              <path d="M20 28 L82 28 L76 128 Q75.5 135 68 135 L34 135 Q26.5 135 26 128 Z" fill="var(--surface-alt)" fill-opacity="0.65"/>
+
+              <g clip-path="url(#glass-clip)">
+                <rect id="liquid-rect" class="liquid-fill" x="16" y="135" width="70" height="0" fill="url(#amber-grad)"/>
+                <g id="bubbles-group" opacity="0">
+                  <circle class="bubble" cx="35" cy="126" r="2.2" fill="#fffbeb" style="--dur:2.8s;--delay:0s"/>
+                  <circle class="bubble" cx="49" cy="130" r="1.7" fill="#fffbeb" style="--dur:3.4s;--delay:0.8s"/>
+                  <circle class="bubble" cx="62" cy="124" r="2.5" fill="#fffbeb" style="--dur:2.5s;--delay:1.4s"/>
+                  <circle class="bubble" cx="42" cy="132" r="1.5" fill="#fffbeb" style="--dur:3.9s;--delay:2.1s"/>
+                  <circle class="bubble" cx="56" cy="128" r="2" fill="#fffbeb" style="--dur:3.1s;--delay:0.4s"/>
+                </g>
+                <g id="foam-group" class="foam-group" transform="translate(0, 135)" opacity="0">
+                  <rect x="14" y="-8" width="74" height="14" fill="#fef3c7"/>
+                  <circle cx="26" cy="-7" r="7" fill="#fffbeb"/>
+                  <circle cx="38" cy="-10" r="9" fill="#fffbeb"/>
+                  <circle cx="52" cy="-8" r="8" fill="#fef3c7"/>
+                  <circle cx="65" cy="-10" r="8.5" fill="#fffbeb"/>
+                  <circle cx="76" cy="-6" r="7" fill="#fef3c7"/>
+                </g>
+                <rect x="20" y="28" width="62" height="108" fill="url(#glass-sheen)"/>
+                <path d="M29 38 L33 122" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <path d="M20 28 L82 28 L76 128 Q75.5 135 68 135 L34 135 Q26.5 135 26 128 Z" stroke="var(--text)" stroke-opacity="0.55" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+              <path d="M28 128 H74" stroke="var(--text)" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span id="glass-limit-label" class="glass-label tabular">0 / 6 meta</span>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-top">
+              <div>
+                <p class="muted">Cervezas en esta sesión</p>
+                <div class="hero-counter-row">
+                  <span id="hero-count" class="hero-count tabular">0</span>
+                  <span id="hero-unit-word" class="hero-unit">cervezas</span>
+                </div>
+              </div>
+              <div id="status-pill" class="status-pill">Lista para empezar</div>
+            </div>
+
+            <div class="hero-actions">
+              <button id="btn-quick-add" type="button" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <span id="btn-quick-add-label">+1 Botella (355 ml)</span>
+              </button>
+              <button id="btn-undo" type="button" disabled class="btn btn-secondary" title="Deshacer la última cerveza">
+                Deshacer
+              </button>
+              <button id="btn-open-custom" type="button" class="btn btn-outline">
+                Personalizar
+              </button>
+            </div>
+
+            <div class="metrics-grid">
+              <div>
+                <p class="metric-label">Volumen</p>
+                <p id="stat-liters" class="metric-val tabular">0.00 L</p>
+              </div>
+              <div>
+                <p class="metric-label">Gasto</p>
+                <p id="stat-spend" class="metric-val tabular">C$ 0</p>
+              </div>
+              <div>
+                <p class="metric-label">Alcohol puro</p>
+                <p id="stat-grams" class="metric-val tabular">0 g</p>
+              </div>
+              <div>
+                <p class="metric-label">Calorías est.</p>
+                <p id="stat-kcal" class="metric-val tabular">0 kcal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-add Presets -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">Registro rápido</h2>
+          <span class="muted">Toca una opción para sumarla</span>
+        </div>
+        <div id="presets-grid" class="presets-grid"></div>
+      </section>
+
+      <!-- Hydration & BAC -->
+      <div class="two-col">
+        <section class="card">
+          <div class="subcard-top">
+            <div>
+              <h2 class="section-title">Hidratación</h2>
+              <p id="water-hint" class="muted" style="margin-top:3px;">Meta sugerida: 1 vaso de agua por cerveza.</p>
+            </div>
+            <div class="subcard-stat">
+              <span id="water-count" class="subcard-num tabular">0</span>
+              <span class="muted">vasos</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="water-bar" class="progress-fill"></div>
+          </div>
+          <div class="water-actions">
+            <button id="btn-add-water" type="button" class="btn btn-secondary btn-sm" style="flex:1;">+1 vaso de agua</button>
+            <button id="btn-sub-water" type="button" class="btn btn-outline btn-sm" aria-label="Restar un vaso de agua">−1</button>
+          </div>
+        </section>
+
+        <section id="bac-card" class="card">
+          <div class="subcard-top">
+            <div>
+              <h2 class="section-title">Alcoholemia estimada</h2>
+              <p id="bac-profile-label" class="muted tabular" style="margin-top:3px;">Widmark · 75 kg</p>
+            </div>
+            <div class="subcard-stat">
+              <span id="bac-value" class="subcard-num tabular">0.000%</span>
+              <span id="bac-status" class="muted">Sobrio</span>
+            </div>
+          </div>
+          <div class="bac-footer">
+            <span id="bac-sober-time" class="tabular">Vuelve a 0.00%: ahora</span>
+            <button id="btn-edit-bac" type="button" class="link-btn">Ajustar perfil</button>
+          </div>
+          <p class="bac-disclaimer">Estimación aproximada. No sustituye un alcoholímetro; si tomas, no manejes.</p>
+        </section>
+      </div>
+
+      <!-- Session Timeline -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Registro de la sesión</h2>
+            <p id="session-meta" class="muted tabular">Última cerveza: —</p>
+          </div>
+          <button id="btn-end-session" type="button" class="btn btn-outline btn-sm hidden">Cerrar y guardar sesión</button>
+        </div>
+
+        <div id="confirm-end-box" class="confirm-banner hidden">
+          <span>¿Guardar esta sesión en tu historial y reiniciar el contador a 0?</span>
+          <div class="confirm-actions">
+            <button id="btn-confirm-end-cancel" type="button" class="btn btn-outline btn-sm">Cancelar</button>
+            <button id="btn-confirm-end-yes" type="button" class="btn btn-primary btn-sm" style="min-width:auto;">Guardar sesión</button>
+          </div>
+        </div>
+
+        <ul id="session-list" class="clean-list"></ul>
+        <div id="session-empty" class="empty-state">
+          <p class="muted" style="font-size:14px;">Todavía no has anotado ninguna cerveza.</p>
+          <p class="muted">Toca «+1» o elige una presentación arriba para comenzar.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- History View -->
+    <section id="view-historial" class="view-stack hidden">
+      <div class="kpi-grid">
+        <div class="card">
+          <p class="muted">Últimos 7 días</p>
+          <p id="hist-7d-count" class="kpi-num tabular">0</p>
+          <p class="muted">cervezas</p>
+        </div>
+        <div class="card">
+          <p class="muted">Volumen 7 días</p>
+          <p id="hist-7d-liters" class="kpi-num tabular">0.0 L</p>
+          <p class="muted">acumulado</p>
+        </div>
+        <div class="card">
+          <p class="muted">Gasto 7 días</p>
+          <p id="hist-7d-spend" class="kpi-num tabular">C$ 0</p>
+          <p class="muted">total</p>
+        </div>
+        <div class="card">
+          <p class="muted">Promedio</p>
+          <p id="hist-avg-session" class="kpi-num tabular">0.0</p>
+          <p class="muted">por sesión</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Consumo semanal</h2>
+            <p id="chart-tooltip" class="muted tabular">Pasa o toca una barra para ver el detalle.</p>
+          </div>
+          <span class="muted">Incluye sesión activa</span>
+        </div>
+        <div id="weekly-chart" class="chart-scroll"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">Sesiones guardadas</h2>
+          <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">Exportar CSV</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div id="history-empty" class="empty-state">
+          <p class="muted" style="font-size:14px;">Aún no hay sesiones cerradas en el historial.</p>
+          <button id="btn-load-demo" type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;">Cargar semana de ejemplo</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Settings View -->
+    <section id="view-ajustes" class="view-stack hidden">
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:14px;">Metas y moneda</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">
+              <span>Meta / límite por sesión</span>
+              <span id="cfg-limit-readout" class="tabular">6 cervezas</span>
+            </span>
+            <input id="cfg-limit" type="range" min="1" max="20" value="6" class="range" />
+          </label>
+          <label class="field">
+            <span class="field-label">Moneda</span>
+            <select id="cfg-currency" class="select">
+              <option value="C$">C$ (Córdoba — NI)</option>
+              <option value="$">$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="MX$">MX$ (Peso MX)</option>
+              <option value="Q">Q (Quetzal — GT)</option>
+              <option value="₡">₡ (Colón — CR)</option>
+              <option value="L">L (Lempira — HN)</option>
+              <option value="COP">COP (Peso CO)</option>
+              <option value="S/">S/ (Sol — PE)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Perfil de alcoholemia estimada (Widmark)</h2>
+            <p class="muted">Solo orientativo. Puedes ocultarlo si prefieres un contador simple.</p>
+          </div>
+          <label class="checkbox-row">
+            <input id="cfg-show-bac" type="checkbox" checked />
+            Mostrar
+          </label>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Peso aproximado (kg)</span>
+            <input id="cfg-weight" type="number" min="35" max="220" step="1" value="75" class="input tabular" />
+          </label>
+          <label class="field">
+            <span class="field-label">Factor metabólico (r)</span>
+            <select id="cfg-sex" class="select">
+              <option value="male">Masculino (r = 0.68)</option>
+              <option value="female">Femenino (r = 0.55)</option>
+              <option value="avg">Promedio (r = 0.62)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Tus bebidas favoritas</h2>
+            <p class="muted">Aparecen como botones de registro rápido.</p>
+          </div>
+          <button id="btn-new-preset" type="button" class="btn btn-primary btn-sm" style="min-width:auto;">+ Nueva</button>
+        </div>
+        <ul id="settings-presets-list" class="clean-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom:12px;">Datos guardados en este navegador</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btn-export-json" type="button" class="btn btn-outline btn-sm">Descargar respaldo (JSON)</button>
+          <button id="btn-reset-all" type="button" class="btn btn-danger-text btn-sm">Borrar todo</button>
+        </div>
+        <div id="confirm-reset-box" class="confirm-banner hidden" style="margin-top:12px;margin-bottom:0;">
+          <span>¿Seguro? Esto borrará la sesión actual y todo el historial guardado.</span>
+          <div class="confirm-actions">
+            <button id="btn-confirm-reset-cancel" type="button" class="btn btn-outline btn-sm">Cancelar</button>
+            <button id="btn-confirm-reset-yes" type="button" class="btn btn-danger btn-sm">Sí, borrar</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Agregar cerveza personalizada</h3>
+        <button id="modal-close" type="button" class="list-remove-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="custom-form" class="modal-form">
+        <label class="field">
+          <span class="field-label">Nombre o marca</span>
+          <input id="in-name" type="text" required maxlength="32" placeholder="Ej. Artesanal IPA" class="input" />
+        </label>
+        <div class="form-grid-3">
+          <label class="field">
+            <span class="field-label">Tamaño (ml)</span>
+            <input id="in-ml" type="number" required min="50" max="5000" step="5" value="355" class="input tabular" />
+          </label>
+          <label class="field">
+            <span class="field-label">% alcohol</span>
+            <input id="in-abv" type="number" required min="0" max="20" step="0.1" value="5.0" class="input tabular" />
+          </label>
+          <label class="field">
+            <span id="in-price-label" class="field-label">Precio (C$)</span>
+            <input id="in-price" type="number" required min="0" max="100000" step="1" value="70" class="input tabular" />
+          </label>
+        </div>
+        <label id="save-preset-row" class="checkbox-row" style="color:var(--text-muted);font-weight:500;">
+          <input id="in-save-preset" type="checkbox" />
+          Guardar también en mis bebidas favoritas
+        </label>
+        <div class="modal-actions">
+          <button id="modal-cancel" type="button" class="btn btn-outline btn-sm">Cancelar</button>
+          <button id="modal-submit" type="submit" class="btn btn-primary btn-sm" style="min-width:auto;">Sumar ahora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" type="button" class="link-btn hidden">Deshacer</button>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'birrometro_state_v1';
+      const THEME_KEY = 'birrometro_theme_v1';
+      const MAX_LIQUID_TOP = 38;
+      const MAX_LIQUID_BOTTOM = 135;
+      const MAX_LIQUID_HEIGHT = MAX_LIQUID_BOTTOM - MAX_LIQUID_TOP;
+
+      const DEFAULT_PRESETS = [
+        { id: 'botella', name: 'Botella', ml: 355, abv: 4.6, price: 60 },
+        { id: 'lata', name: 'Lata', ml: 355, abv: 4.5, price: 55 },
+        { id: 'pinta', name: 'Pinta', ml: 500, abv: 5.2, price: 95 },
+        { id: 'litro', name: 'Litro', ml: 1000, abv: 4.6, price: 130 },
+        { id: 'sin-alcohol', name: 'Sin alcohol', ml: 355, abv: 0.0, price: 55 }
+      ];
+
+      function defaultState() {
+        return {
+          activeSession: { startedAt: null, drinks: [], water: 0 },
+          lastPresetId: 'botella',
+          presets: DEFAULT_PRESETS.map(p => ({ ...p })),
+          history: [],
+          settings: {
+            limit: 6,
+            currency: 'C$',
+            showBac: true,
+            weightKg: 75,
+            sex: 'male'
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const def = defaultState();
+          return {
+            activeSession: parsed.activeSession || def.activeSession,
+            lastPresetId: parsed.lastPresetId || def.lastPresetId,
+            presets: Array.isArray(parsed.presets) && parsed.presets.length ? parsed.presets : def.presets,
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            settings: { ...def.settings, ...(parsed.settings || {}) }
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let modalMode = 'drink';
+      let toastTimer = null;
+      let lastAddedId = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // Theme handling
+      function applyTheme(theme) {
+        const root = document.documentElement;
+        if (theme === 'dark' || theme === 'light') {
+          root.setAttribute('data-theme', theme);
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        const isDark = theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+        document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+        applyTheme(saved);
+        if (window.matchMedia) {
+          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            let current = null;
+            try { current = localStorage.getItem(THEME_KEY); } catch (e) {}
+            if (!current) applyTheme(null);
+          });
+        }
+      }
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        const currentAttr = root.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentlyDark = currentAttr === 'dark' || (!currentAttr && prefersDark);
+        const next = currentlyDark ? 'light' : 'dark';
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyTheme(next);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function alcoholGrams(drink) {
+        return drink.ml * (drink.abv / 100) * 0.789;
+      }
+
+      function estimateKcal(drink) {
+        const g = alcoholGrams(drink);
+        if (drink.abv <= 0.1) return Math.round((drink.ml / 355) * 65);
+        const carbFactor = drink.abv >= 6 ? 65 : drink.abv <= 3.5 ? 28 : 52;
+        return Math.round(g * 7 + (drink.ml / 355) * carbFactor);
+      }
+
+      function formatMoney(amount) {
+        const curr = state.settings.currency;
+        const num = Number(amount) || 0;
+        const formatted = num % 1 === 0
+          ? num.toLocaleString('es-ES')
+          : num.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return curr + ' ' + formatted;
+      }
+
+      function formatTime(ts) {
+        return new Date(ts).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function formatDuration(ms) {
+        if (!ms || ms < 0) return '0 min';
+        const totalMin = Math.floor(ms / 60000);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (h === 0) return m + ' min';
+        return h + ' h ' + String(m).padStart(2, '0') + ' min';
+      }
+
+      function getWidmarkR() {
+        if (state.settings.sex === 'female') return 0.55;
+        if (state.settings.sex === 'avg') return 0.62;
+        return 0.68;
+      }
+
+      function computeBAC(drinks, nowMs) {
+        const weightKg = Number(state.settings.weightKg) || 75;
+        const r = getWidmarkR();
+        if (!drinks.length || weightKg <= 0) return { bac: 0, soberAtMs: null, hoursToSober: 0 };
+        const sorted = [...drinks].sort((a, b) => a.ts - b.ts);
+        const elimPerMs = 0.015 / 3600000;
+        let bac = 0;
+        let lastTs = sorted[0].ts;
+        for (const d of sorted) {
+          if (d.ts > nowMs) break;
+          const elapsed = Math.max(0, d.ts - lastTs);
+          bac = Math.max(0, bac - elapsed * elimPerMs);
+          bac += (alcoholGrams(d) / (weightKg * 1000 * r)) * 100;
+          lastTs = d.ts;
+        }
+        const tailElapsed = Math.max(0, nowMs - lastTs);
+        bac = Math.max(0, bac - tailElapsed * elimPerMs);
+        const hoursToSober = bac > 0.0005 ? bac / 0.015 : 0;
+        const soberAtMs = hoursToSober > 0 ? nowMs + hoursToSober * 3600000 : null;
+        return { bac, soberAtMs, hoursToSober };
+      }
+
+      function showToast(msg, allowUndo) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        const undoBtn = document.getElementById('toast-undo');
+        undoBtn.classList.toggle('hidden', !allowUndo);
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, allowUndo ? 4500 : 2800);
+      }
+
+      function getCurrentPreset() {
+        return state.presets.find(p => p.id === state.lastPresetId) || state.presets[0] || DEFAULT_PRESETS[0];
+      }
+
+      function addDrink(drinkData, presetId) {
+        const now = Date.now();
+        if (!state.activeSession.startedAt) state.activeSession.startedAt = now;
+        const entry = {
+          id: uid(),
+          name: drinkData.name.trim() || 'Cerveza',
+          ml: Math.max(1, Number(drinkData.ml) || 355),
+          abv: Math.max(0, Number(drinkData.abv) || 0),
+          price: Math.max(0, Number(drinkData.price) || 0),
+          ts: now
+        };
+        state.activeSession.drinks.push(entry);
+        if (presetId) state.lastPresetId = presetId;
+        lastAddedId = entry.id;
+        saveState();
+        renderAll();
+
+        const heroEl = document.getElementById('hero-count');
+        heroEl.classList.remove('tap-pulse');
+        void heroEl.offsetWidth;
+        heroEl.classList.add('tap-pulse');
+
+        showToast('+1 ' + entry.name + ' (' + entry.ml + ' ml) registrada', true);
+      }
+
+      function removeDrinkById(id) {
+        const idx = state.activeSession.drinks.findIndex(d => d.id === id);
+        if (idx === -1) return;
+        const removed = state.activeSession.drinks.splice(idx, 1)[0];
+        if (!state.activeSession.drinks.length) state.activeSession.startedAt = null;
+        if (lastAddedId === id) {
+          lastAddedId = state.activeSession.drinks.length ? state.activeSession.drinks[state.activeSession.drinks.length - 1].id : null;
+        }
+        saveState();
+        renderAll();
+        showToast('Se quitó ' + removed.name, false);
+      }
+
+      function undoLastDrink() {
+        if (!state.activeSession.drinks.length) return;
+        const removed = state.activeSession.drinks.pop();
+        if (!state.activeSession.drinks.length) state.activeSession.startedAt = null;
+        lastAddedId = state.activeSession.drinks.length ? state.activeSession.drinks[state.activeSession.drinks.length - 1].id : null;
+        saveState();
+        renderAll();
+        showToast('Deshecha: ' + removed.name, false);
+      }
+
+      function renderGlass(count, limit) {
+        const ratio = limit > 0 ? Math.min(1, count / limit) : 0;
+        const h = Math.round(ratio * MAX_LIQUID_HEIGHT);
+        const y = MAX_LIQUID_BOTTOM - h;
+
+        const rect = document.getElementById('liquid-rect');
+        const foam = document.getElementById('foam-group');
+        const bubbles = document.getElementById('bubbles-group');
+        document.getElementById('glass-limit-label').textContent = count + ' / ' + limit + ' meta';
+
+        rect.setAttribute('y', y);
+        rect.setAttribute('height', h);
+
+        if (count > limit) {
+          rect.setAttribute('fill', 'url(#danger-grad)');
+        } else if (count >= limit * 0.75 && limit >= 2) {
+          rect.setAttribute('fill', 'url(#warn-grad)');
+        } else {
+          rect.setAttribute('fill', 'url(#amber-grad)');
+        }
+
+        if (count > 0) {
+          foam.setAttribute('transform', 'translate(0, ' + Math.max(MAX_LIQUID_TOP, y) + ')');
+          foam.setAttribute('opacity', '1');
+          bubbles.setAttribute('opacity', h > 16 ? '1' : '0.4');
+        } else {
+          foam.setAttribute('transform', 'translate(0, 135)');
+          foam.setAttribute('opacity', '0');
+          bubbles.setAttribute('opacity', '0');
+        }
+      }
+
+      function renderAhora() {
+        const drinks = state.activeSession.drinks;
+        const count = drinks.length;
+        const limit = Number(state.settings.limit) || 6;
+        const now = Date.now();
+
+        const totalMl = drinks.reduce((s, d) => s + d.ml, 0);
+        const totalSpend = drinks.reduce((s, d) => s + d.price, 0);
+        const totalGrams = drinks.reduce((s, d) => s + alcoholGrams(d), 0);
+        const totalKcal = drinks.reduce((s, d) => s + estimateKcal(d), 0);
+
+        document.getElementById('hero-count').textContent = count;
+        document.getElementById('hero-unit-word').textContent = count === 1 ? 'cerveza' : 'cervezas';
+        document.getElementById('stat-liters').textContent = (totalMl / 1000).toFixed(2) + ' L';
+        document.getElementById('stat-spend').textContent = formatMoney(totalSpend);
+        document.getElementById('stat-grams').textContent = Math.round(totalGrams) + ' g';
+        document.getElementById('stat-kcal').textContent = totalKcal.toLocaleString('es-ES') + ' kcal';
+
+        const statusPill = document.getElementById('status-pill');
+        if (count === 0) {
+          statusPill.textContent = 'Lista para empezar';
+          statusPill.style.color = 'var(--text-muted)';
+        } else if (count > limit) {
+          statusPill.textContent = 'Pasaste tu meta (+' + (count - limit) + ')';
+          statusPill.style.color = 'var(--danger)';
+        } else if (count === limit) {
+          statusPill.textContent = 'Meta alcanzada';
+          statusPill.style.color = 'var(--warning)';
+        } else if (count >= Math.ceil(limit * 0.75)) {
+          statusPill.textContent = 'Cerca del límite';
+          statusPill.style.color = 'var(--warning)';
+        } else {
+          statusPill.textContent = 'En ritmo tranquilo';
+          statusPill.style.color = 'var(--success)';
+        }
+
+        const headerSub = document.getElementById('header-subtitle');
+        headerSub.textContent = (count > 0 && state.activeSession.startedAt)
+          ? 'Sesión activa · ' + formatDuration(now - state.activeSession.startedAt)
+          : 'Sin sesión activa';
+
+        const currentPreset = getCurrentPreset();
+        document.getElementById('btn-quick-add-label').textContent = '+1 ' + currentPreset.name + ' (' + currentPreset.ml + ' ml)';
+        document.getElementById('btn-undo').disabled = count === 0;
+
+        renderGlass(count, limit);
+
+        document.getElementById('presets-grid').innerHTML = state.presets.map(p => (
+          '<button type="button" data-preset-id="' + escapeHtml(p.id) + '" class="preset-card' + (p.id === currentPreset.id ? ' selected' : '') + '">' +
+            '<div class="preset-top">' +
+              '<span class="preset-name">' + escapeHtml(p.name) + '</span>' +
+              '<span class="preset-plus">+</span>' +
+            '</div>' +
+            '<p class="preset-meta tabular">' + p.ml + ' ml · ' + p.abv.toFixed(1) + '%</p>' +
+            '<p class="preset-price tabular">' + escapeHtml(formatMoney(p.price)) + '</p>' +
+          '</button>'
+        )).join('');
+
+        const water = state.activeSession.water || 0;
+        const pct = count === 0 ? (water > 0 ? 100 : 0) : Math.min(100, Math.round((water / count) * 100));
+        document.getElementById('water-count').textContent = water;
+        document.getElementById('water-bar').style.width = pct + '%';
+        const waterHint = document.getElementById('water-hint');
+        if (count === 0) {
+          waterHint.textContent = 'Meta sugerida: 1 vaso de agua por cerveza.';
+        } else if (water >= count) {
+          waterHint.textContent = 'Excelente hidratación (' + water + ' de ' + count + ' sugeridos).';
+        } else {
+          const faltan = count - water;
+          waterHint.textContent = 'Te ' + (faltan === 1 ? 'conviene 1 vaso' : 'convienen ' + faltan + ' vasos') + ' de agua.';
+        }
+
+        const bacCard = document.getElementById('bac-card');
+        bacCard.classList.toggle('hidden', !state.settings.showBac);
+        if (state.settings.showBac) {
+          const { bac, soberAtMs, hoursToSober } = computeBAC(drinks, now);
+          const bacStatusEl = document.getElementById('bac-status');
+          const sexLabel = state.settings.sex === 'female' ? 'F' : state.settings.sex === 'avg' ? 'Prom' : 'M';
+          document.getElementById('bac-profile-label').textContent = 'Widmark · ' + state.settings.weightKg + ' kg (' + sexLabel + ')';
+          document.getElementById('bac-value').textContent = bac.toFixed(3) + '%';
+
+          if (bac < 0.01) {
+            bacStatusEl.textContent = 'Sobrio / mínimo';
+            bacStatusEl.style.color = 'var(--success)';
+          } else if (bac < 0.08) {
+            bacStatusEl.textContent = bac < 0.05 ? 'Leve' : 'Moderado';
+            bacStatusEl.style.color = 'var(--warning)';
+          } else {
+            bacStatusEl.textContent = 'Alto';
+            bacStatusEl.style.color = 'var(--danger)';
+          }
+
+          if (soberAtMs) {
+            const hStr = Math.floor(hoursToSober) + ' h ' + String(Math.round((hoursToSober % 1) * 60)).padStart(2, '0') + ' min';
+            document.getElementById('bac-sober-time').textContent = '0.00% aprox. en ' + hStr + ' (' + formatTime(soberAtMs) + ')';
+          } else {
+            document.getElementById('bac-sober-time').textContent = 'Vuelve a 0.00%: ahora';
+          }
+        }
+
+        const listEl = document.getElementById('session-list');
+        const emptyEl = document.getElementById('session-empty');
+        document.getElementById('btn-end-session').classList.toggle('hidden', count === 0);
+        emptyEl.classList.toggle('hidden', count > 0);
+        if (count === 0) {
+          document.getElementById('confirm-end-box').classList.add('hidden');
+          document.getElementById('session-meta').textContent = 'Última cerveza: —';
+          listEl.innerHTML = '';
+        } else {
+          const last = drinks[drinks.length - 1];
+          document.getElementById('session-meta').textContent = 'Última: ' + formatTime(last.ts) + ' (hace ' + formatDuration(Math.max(0, now - last.ts)) + ')';
+          listEl.innerHTML = [...drinks].reverse().map(d => (
+            '<li class="list-item">' +
+              '<div class="list-item-main">' +
+                '<div class="list-item-title">' +
+                  '<span class="time-tag tabular">' + formatTime(d.ts) + '</span>' +
+                  '<span>' + escapeHtml(d.name) + '</span>' +
+                '</div>' +
+                '<p class="muted tabular" style="margin-top:2px;">' +
+                  d.ml + ' ml · ' + d.abv.toFixed(1) + '% · ' + alcoholGrams(d).toFixed(1) + ' g alc. · ' + escapeHtml(formatMoney(d.price)) +
+                '</p>' +
+              '</div>' +
+              '<button type="button" data-remove-drink="' + escapeHtml(d.id) + '" class="list-remove-btn" aria-label="Eliminar ' + escapeHtml(d.name) + '">✕</button>' +
+            '</li>'
+          )).join('');
+        }
+      }
+
+      function getAllDrinksForCharts() {
+        const list = [];
+        for (const s of state.history) {
+          for (const d of (s.drinks || [])) list.push(d);
+        }
+        for (const d of state.activeSession.drinks) list.push(d);
+        return list;
+      }
+
+      function dayKey(ts) {
+        const d = new Date(ts);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function renderHistorial() {
+        const now = new Date();
+        const days = [];
+        const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          days.push({
+            key: dayKey(dt.getTime()),
+            label: i === 0 ? 'Hoy' : dayNames[dt.getDay()],
+            dateLabel: dt.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }),
+            count: 0, ml: 0, spend: 0
+          });
+        }
+        const dayMap = new Map(days.map(d => [d.key, d]));
+        for (const drink of getAllDrinksForCharts()) {
+          const bucket = dayMap.get(dayKey(drink.ts));
+          if (bucket) {
+            bucket.count += 1;
+            bucket.ml += drink.ml;
+            bucket.spend += drink.price;
+          }
+        }
+
+        const total7Count = days.reduce((s, d) => s + d.count, 0);
+        const total7Ml = days.reduce((s, d) => s + d.ml, 0);
+        const total7Spend = days.reduce((s, d) => s + d.spend, 0);
+        const completed = state.history.length;
+        const totalSessionCount = state.history.reduce((s, x) => s + (x.drinks ? x.drinks.length : 0), 0);
+        const avgPerSession = completed > 0 ? totalSessionCount / completed : state.activeSession.drinks.length;
+
+        document.getElementById('hist-7d-count').textContent = total7Count;
+        document.getElementById('hist-7d-liters').textContent = (total7Ml / 1000).toFixed(1) + ' L';
+        document.getElementById('hist-7d-spend').textContent = formatMoney(total7Spend);
+        document.getElementById('hist-avg-session').textContent = avgPerSession.toFixed(1);
+
+        const maxCount = Math.max(4, ...days.map(d => d.count));
+        const chartW = 560, chartH = 190, padTop = 26, padBottom = 34;
+        const plotH = chartH - padTop - padBottom;
+        const colW = chartW / 7;
+        const barW = 42;
+
+        const barsSvg = days.map((d, idx) => {
+          const cx = idx * colW + colW / 2;
+          const bh = d.count === 0 ? 3 : Math.max(8, Math.round((d.count / maxCount) * plotH));
+          const bx = cx - barW / 2;
+          const by = padTop + plotH - bh;
+          const fill = d.count === 0 ? 'var(--surface-alt)' : (d.count > state.settings.limit ? 'var(--danger)' : 'var(--primary)');
+          return (
+            '<g class="chart-bar" style="cursor:pointer;" data-day-idx="' + idx + '">' +
+              '<rect x="' + (idx * colW + 4) + '" y="0" width="' + (colW - 8) + '" height="' + chartH + '" fill="transparent"/>' +
+              '<rect x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="8" fill="' + fill + '"/>' +
+              (d.count > 0 ? '<text x="' + cx + '" y="' + (by - 7) + '" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">' + d.count + '</text>' : '') +
+              '<text x="' + cx + '" y="' + (chartH - 12) + '" text-anchor="middle" font-size="12" fill="' + (idx === 6 ? 'var(--text)' : 'var(--text-muted)') + '" font-weight="' + (idx === 6 ? '600' : '400') + '">' + d.label + '</text>' +
+            '</g>'
+          );
+        }).join('');
+
+        const limitY = state.settings.limit <= maxCount
+          ? padTop + plotH - Math.round((state.settings.limit / maxCount) * plotH)
+          : null;
+
+        document.getElementById('weekly-chart').innerHTML =
+          '<svg viewBox="0 0 ' + chartW + ' ' + chartH + '" style="width:100%;min-width:340px;height:auto;display:block;" role="img" aria-label="Gráfica de cervezas en los últimos 7 días">' +
+            '<line x1="12" y1="' + (padTop + plotH) + '" x2="' + (chartW - 12) + '" y2="' + (padTop + plotH) + '" stroke="var(--border)" stroke-width="1"/>' +
+            (limitY !== null
+              ? '<line x1="12" y1="' + limitY + '" x2="' + (chartW - 12) + '" y2="' + limitY + '" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1"/>' +
+                '<text x="' + (chartW - 14) + '" y="' + (limitY - 5) + '" text-anchor="end" font-size="12" fill="var(--text-muted)">Meta ' + state.settings.limit + '</text>'
+              : '') +
+            barsSvg +
+          '</svg>';
+
+        const tooltipEl = document.getElementById('chart-tooltip');
+        document.querySelectorAll('.chart-bar').forEach(el => {
+          const showDay = () => {
+            const d = days[Number(el.getAttribute('data-day-idx'))];
+            tooltipEl.textContent = d.label + ' ' + d.dateLabel + ': ' + d.count + (d.count === 1 ? ' cerveza' : ' cervezas') + ' · ' + (d.ml / 1000).toFixed(2) + ' L · ' + formatMoney(d.spend);
+          };
+          el.addEventListener('mouseenter', showDay);
+          el.addEventListener('click', showDay);
+        });
+
+        document.getElementById('history-empty').classList.toggle('hidden', state.history.length > 0);
+        document.getElementById('history-list').innerHTML = [...state.history].sort((a, b) => b.startedAt - a.startedAt).map(s => {
+          const sDrinks = s.drinks || [];
+          const sMl = sDrinks.reduce((sum, d) => sum + d.ml, 0);
+          const sSpend = sDrinks.reduce((sum, d) => sum + d.price, 0);
+          const dateStr = new Date(s.startedAt).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+          const dur = s.endedAt ? formatDuration(s.endedAt - s.startedAt) : '—';
+          return (
+            '<div class="history-row">' +
+              '<div>' +
+                '<p class="history-title">' + escapeHtml(dateStr) + ' · ' + sDrinks.length + (sDrinks.length === 1 ? ' cerveza' : ' cervezas') + '</p>' +
+                '<p class="muted tabular" style="margin-top:2px;">' + (sMl / 1000).toFixed(2) + ' L · ' + escapeHtml(formatMoney(sSpend)) + ' · ' + (s.water || 0) + ' agua · ' + dur + '</p>' +
+              '</div>' +
+              '<button type="button" data-delete-session="' + escapeHtml(s.id) + '" class="btn btn-outline btn-sm" style="color:var(--danger);">Eliminar</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAjustes() {
+        document.getElementById('cfg-limit').value = state.settings.limit;
+        document.getElementById('cfg-limit-readout').textContent = state.settings.limit + (state.settings.limit === 1 ? ' cerveza' : ' cervezas');
+        document.getElementById('cfg-currency').value = state.settings.currency;
+        document.getElementById('cfg-show-bac').checked = Boolean(state.settings.showBac);
+        document.getElementById('cfg-weight').value = state.settings.weightKg;
+        document.getElementById('cfg-sex').value = state.settings.sex;
+
+        document.getElementById('settings-presets-list').innerHTML = state.presets.map(p => (
+          '<li class="list-item">' +
+            '<div class="list-item-main">' +
+              '<div class="list-item-title">' + escapeHtml(p.name) + '</div>' +
+              '<p class="muted tabular" style="margin-top:2px;">' + p.ml + ' ml · ' + p.abv.toFixed(1) + '% · ' + escapeHtml(formatMoney(p.price)) + '</p>' +
+            '</div>' +
+            '<button type="button" data-delete-preset="' + escapeHtml(p.id) + '" class="btn btn-outline btn-sm"' + (state.presets.length <= 1 ? ' disabled' : '') + '>Quitar</button>' +
+          '</li>'
+        )).join('');
+      }
+
+      function renderAll() {
+        renderAhora();
+        renderHistorial();
+        renderAjustes();
+      }
+
+      function switchTab(tab) {
+        ['ahora', 'historial', 'ajustes'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+          document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        });
+        if (tab === 'historial') renderHistorial();
+      }
+
+      function openModal(mode) {
+        modalMode = mode;
+        document.getElementById('in-price-label').textContent = 'Precio (' + state.settings.currency + ')';
+        document.getElementById('in-name').value = '';
+        document.getElementById('in-ml').value = 355;
+        document.getElementById('in-abv').value = 5.0;
+        document.getElementById('in-price').value = 70;
+        document.getElementById('in-save-preset').checked = false;
+        if (mode === 'preset') {
+          document.getElementById('modal-title').textContent = 'Nueva bebida favorita';
+          document.getElementById('save-preset-row').classList.add('hidden');
+          document.getElementById('modal-submit').textContent = 'Guardar bebida';
+        } else {
+          document.getElementById('modal-title').textContent = 'Agregar cerveza personalizada';
+          document.getElementById('save-preset-row').classList.remove('hidden');
+          document.getElementById('modal-submit').textContent = 'Sumar ahora';
+        }
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+        document.getElementById('in-name').focus();
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function loadDemoData() {
+        const now = Date.now();
+        const dayMs = 86400000;
+        const makeSession = (daysAgo, items, water) => {
+          const base = now - daysAgo * dayMs - 3600000 * 3;
+          return {
+            id: uid(),
+            startedAt: base,
+            endedAt: base + items.length * 38 * 60000,
+            water,
+            drinks: items.map((p, i) => ({
+              id: uid(), name: p.name, ml: p.ml, abv: p.abv, price: p.price, ts: base + i * 35 * 60000
+            }))
+          };
+        };
+        const [bot, lat, pin, lit] = DEFAULT_PRESETS;
+        state.history = [
+          makeSession(5, [bot, bot, lat], 2),
+          makeSession(3, [pin, pin], 2),
+          makeSession(2, [bot, bot, bot, lat, lat], 3),
+          makeSession(1, [lit, bot, bot, pin, bot, bot, lat], 4)
+        ];
+        saveState();
+        renderHistorial();
+        showToast('Semana de ejemplo cargada', false);
+      }
+
+      // Events
+      document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+      document.getElementById('btn-quick-add').addEventListener('click', () => {
+        const p = getCurrentPreset();
+        addDrink(p, p.id);
+      });
+      document.getElementById('btn-undo').addEventListener('click', undoLastDrink);
+      document.getElementById('toast-undo').addEventListener('click', () => {
+        if (lastAddedId) removeDrinkById(lastAddedId);
+        document.getElementById('toast').classList.add('hidden');
+      });
+      document.getElementById('presets-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset-id]');
+        if (!btn) return;
+        const p = state.presets.find(x => x.id === btn.getAttribute('data-preset-id'));
+        if (p) addDrink(p, p.id);
+      });
+      document.getElementById('session-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-drink]');
+        if (btn) removeDrinkById(btn.getAttribute('data-remove-drink'));
+      });
+      document.getElementById('btn-add-water').addEventListener('click', () => {
+        state.activeSession.water = (state.activeSession.water || 0) + 1;
+        saveState();
+        renderAhora();
+      });
+      document.getElementById('btn-sub-water').addEventListener('click', () => {
+        state.activeSession.water = Math.max(0, (state.activeSession.water || 0) - 1);
+        saveState();
+        renderAhora();
+      });
+      document.getElementById('btn-edit-bac').addEventListener('click', () => switchTab('ajustes'));
+      document.getElementById('btn-end-session').addEventListener('click', () => {
+        document.getElementById('confirm-end-box').classList.remove('hidden');
+      });
+      document.getElementById('btn-confirm-end-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-end-box').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-end-yes').addEventListener('click', () => {
+        if (state.activeSession.drinks.length) {
+          state.history.push({
+            id: uid(),
+            startedAt: state.activeSession.startedAt || state.activeSession.drinks[0].ts,
+            endedAt: Date.now(),
+            water: state.activeSession.water || 0,
+            drinks: [...state.activeSession.drinks]
+          });
+        }
+        state.activeSession = { startedAt: null, drinks: [], water: 0 };
+        lastAddedId = null;
+        document.getElementById('confirm-end-box').classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('Sesión guardada en el historial', false);
+      });
+      document.getElementById('btn-open-custom').addEventListener('click', () => openModal('drink'));
+      document.getElementById('btn-new-preset').addEventListener('click', () => openModal('preset'));
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+      document.getElementById('custom-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = {
+          name: document.getElementById('in-name').value.trim() || 'Cerveza',
+          ml: Number(document.getElementById('in-ml').value) || 355,
+          abv: Number(document.getElementById('in-abv').value) || 0,
+          price: Number(document.getElementById('in-price').value) || 0
+        };
+        if (modalMode === 'preset') {
+          const newPreset = { id: uid(), ...data };
+          state.presets.push(newPreset);
+          state.lastPresetId = newPreset.id;
+          saveState();
+          renderAll();
+          closeModal();
+          showToast('Bebida favorita agregada', false);
+        } else {
+          let presetId = null;
+          if (document.getElementById('in-save-preset').checked) {
+            const newPreset = { id: uid(), ...data };
+            state.presets.push(newPreset);
+            presetId = newPreset.id;
+          }
+          addDrink(data, presetId);
+          closeModal();
+        }
+      });
+      document.getElementById('history-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-session]');
+        if (!btn) return;
+        state.history = state.history.filter(s => s.id !== btn.getAttribute('data-delete-session'));
+        saveState();
+        renderHistorial();
+        showToast('Sesión eliminada', false);
+      });
+      document.getElementById('btn-load-demo').addEventListener('click', loadDemoData);
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const all = getAllDrinksForCharts().sort((a, b) => a.ts - b.ts);
+        if (!all.length) {
+          showToast('No hay registros para exportar', false);
+          return;
+        }
+        const rows = [['Fecha', 'Hora', 'Nombre', 'Volumen_ml', 'ABV_%', 'Precio', 'Moneda']];
+        for (const d of all) {
+          rows.push([
+            dayKey(d.ts),
+            formatTime(d.ts),
+            '"' + String(d.name).replace(/"/g, '""') + '"',
+            d.ml, d.abv, d.price, state.settings.currency
+          ]);
+        }
+        downloadFile('birrometro.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8');
+        showToast('CSV descargado', false);
+      });
+      document.getElementById('cfg-limit').addEventListener('input', (e) => {
+        state.settings.limit = Number(e.target.value);
+        saveState();
+        renderAhora();
+        renderAjustes();
+      });
+      document.getElementById('cfg-currency').addEventListener('change', (e) => {
+        state.settings.currency = e.target.value;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('cfg-show-bac').addEventListener('change', (e) => {
+        state.settings.showBac = e.target.checked;
+        saveState();
+        renderAhora();
+      });
+      document.getElementById('cfg-weight').addEventListener('change', (e) => {
+        const val = Math.min(220, Math.max(35, Number(e.target.value) || 75));
+        state.settings.weightKg = val;
+        e.target.value = val;
+        saveState();
+        renderAhora();
+      });
+      document.getElementById('cfg-sex').addEventListener('change', (e) => {
+        state.settings.sex = e.target.value;
+        saveState();
+        renderAhora();
+      });
+      document.getElementById('settings-presets-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-preset]');
+        if (!btn || state.presets.length <= 1) return;
+        const id = btn.getAttribute('data-delete-preset');
+        state.presets = state.presets.filter(p => p.id !== id);
+        if (state.lastPresetId === id) state.lastPresetId = state.presets[0].id;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        downloadFile('birrometro-respaldo.json', JSON.stringify(state, null, 2), 'application/json');
+        showToast('Respaldo JSON descargado', false);
+      });
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        document.getElementById('confirm-reset-box').classList.remove('hidden');
+      });
+      document.getElementById('btn-confirm-reset-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-reset-box').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset-yes').addEventListener('click', () => {
+        state = defaultState();
+        lastAddedId = null;
+        document.getElementById('confirm-reset-box').classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('Todos los datos fueron borrados', false);
+      });
+
+      // Register Service Worker for offline PWA support
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+
+      setInterval(() => {
+        if (state.activeSession.drinks.length) renderAhora();
+      }, 15000);
+
+      initTheme();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
